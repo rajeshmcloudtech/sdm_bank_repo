@@ -23,3 +23,8 @@ file_format=(format_name=MY_CSV_FORMAT)
 {% set result=run_query(load_sql) %}
 
 {% endmacro %}
+
+
+
+
+
