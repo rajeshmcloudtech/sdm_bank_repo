@@ -1,0 +1,5 @@
+branch_id,ifsc_code,branch_name,city,region_zone,branch_manager_id,branch_tier,contact_phone,is_active,updated_at
+BR001,HDFC0001021,Hills Main,Hyderabad,South,EMP250,Metro,040-23351001,true,2026-01-01 09:00:00
+BR002,HDFC0002045,Andheri West Link,Mumbai,West,EMP209,Metro,022-26314002,true,2026-01-01 09:00:00
+BR004,HDFC0003258,KC Canal,Kurnool,East,EMP358,Urban,080-25217358,true,2026-01-01 09:00:00
+BR005,HDFC0000546,Kondapeta,Kodumur,West,EMP456,Urban,080-3484856,true,2026-01-01 09:00:00
