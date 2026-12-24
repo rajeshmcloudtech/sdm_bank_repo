@@ -24,7 +24,7 @@
     {% do log("S3 file loading completed." ~ file_name ~copy_sql, info=True) %}
 
 {% endmacro %}
-=======
+
 
 {% macro dim_accounts_dynamic_file_load(file_name) %}
 
