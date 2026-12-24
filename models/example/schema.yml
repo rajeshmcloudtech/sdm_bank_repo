@@ -2,7 +2,6 @@
 version: 2
 
 models:
-<<<<<<< HEAD
   - name: my_first_dbt_model
     description: "A starter dbt model"
     columns:
@@ -20,22 +19,3 @@ models:
         data_tests:
           - unique
           - not_null
-=======
-    - name: my_first_dbt_model
-      description: "A starter dbt model"
-      columns:
-          - name: id
-            description: "The primary key for this table"
-            tests:
-                - unique
-                - not_null
-
-    - name: my_second_dbt_model
-      description: "A starter dbt model"
-      columns:
-          - name: id
-            description: "The primary key for this table"
-            tests:
-                - unique
-                - not_null
->>>>>>> origin/main
