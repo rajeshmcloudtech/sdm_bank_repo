@@ -4,6 +4,12 @@
 {#{% set pattern = '.*' ~ file_name ~ '_[0-9]{14}[.]txt' %}#}
 {% set pattern = '^' ~ file_name ~ '_[0-9]{14}[.]txt$' %}
 
+{% set truncate_stage_channel %}
+truncate table stage_channel;
+
+{% endset %}
+{% set v_truncate_stage_channel=run_query(truncate_stage_channel) %}
+
     {% set copy_sql %}
 
         COPY INTO DBT_TUTORIAL.PUBLIC.STAGE_CHANNEL
