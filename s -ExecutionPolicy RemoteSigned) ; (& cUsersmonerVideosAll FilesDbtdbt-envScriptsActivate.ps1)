@@ -1,0 +1,173 @@
+warning: in the working copy of 'macros/dim_accounts_dynamic_file_load.sql', LF will be replaced by CRLF the next time Git touches it
+[1mdiff --cc .gitignore[m
+[1mindex 550ad2b,0a065de..0000000[m
+[1m--- a/.gitignore[m
+[1m+++ b/.gitignore[m
+[36m@@@ -1,5 -1,6 +1,14 @@@[m
+[32m++<<<<<<< HEAD[m
+[32m +[m
+[32m +target/[m
+[32m +dbt_packages/[m
+[32m +logs/[m
+[32m +.env[m
+[32m++=======[m
+[32m+ # you shouldn't commit these into source control[m
+[32m+ # these are the default directory names, adjust/add to fit your needs[m
+[32m+ target/[m
+[32m+ dbt_packages/[m
+[32m+ logs/[m
+[32m+ dbt_internal_packages/[m
+[32m++>>>>>>> origin/main[m
+[1mdiff --cc README.md[m
+[1mindex 7874ac8,7357c2a..0000000[m
+[1m--- a/README.md[m
+[1m+++ b/README.md[m
+[36m@@@ -1,15 -1,1 +1,19 @@@[m
+[31m -# snowflake_db[m
+[32m++<<<<<<< HEAD[m
+[32m +Welcome to your new dbt project![m
+[32m +[m
+[32m +### Using the starter project[m
+[32m +[m
+[32m +Try running the following commands:[m
+[32m +- dbt run[m
+[32m +- dbt test[m
+[32m +[m
+[32m +[m
+[32m +### Resources:[m
+[32m +- Learn more about dbt [in the docs](https://docs.getdbt.com/docs/introduction)[m
+[32m +- Check out [Discourse](https://discourse.getdbt.com/) for commonly asked questions and answers[m
+[32m +- Join the [chat](https://community.getdbt.com/) on Slack for live discussions and support[m
+[32m +- Find [dbt events](https://events.getdbt.com) near you[m
+[32m +- Check out [the blog](https://blog.getdbt.com/) for the latest news on dbt's development and best practices[m
+[32m++=======[m
+[32m++# snowflake_db[m
+[32m++>>>>>>> origin/main[m
+[1mdiff --cc macros/dim_accounts_dynamic_file_load.sql[m
+[1mindex 38b6bc6,7630408..0000000[m
+[1m--- a/macros/dim_accounts_dynamic_file_load.sql[m
+[1m+++ b/macros/dim_accounts_dynamic_file_load.sql[m
+[36m@@@ -1,25 -1,25 +1,53 @@@[m
+[31m -[m
+[31m -{% macro dim_accounts_dynamic_file_load(file_name) %}[m
+[31m -[m
+[31m -{#{% set pattern = '.*' ~ file_name ~ '_[0-9]{14}[.]txt' %}#}[m
+[31m -{% set pattern = '^' ~ file_name ~ '_[0-9]{14}[.]txt$' %}[m
+[31m -[m
+[31m -    {% set copy_sql %}[m
+[31m -[m
+[31m -        COPY INTO DBT_TUTORIAL.PUBLIC.PRE_STAGE_ACCOUNT[m
+[31m -        FROM @S3_STAGE[m
+[31m -        PATTERN = '{{ pattern }}'[m
+[31m -        FILE_FORMAT = ([m
+[31m -            FORMAT_NAME = 'MY_CSV_FORMAT'[m
+[31m -        )[m
+[31m -        ON_ERROR = 'CONTINUE';[m
+[31m -[m
+[31m -    {% endset %}[m
+[31m -[m
+[31m -    {% do log("Starting S3 file loading..." ~ file_name, info=True) %}[m
+[31m -[m
+[31m -    {% set result = run_query(copy_sql) %}[m
+[31m -[m
+[31m -    {% do log("S3 file loading completed." ~ file_name ~copy_sql, info=True) %}[m
+[31m -[m
+[31m -{% endmacro %}[m
+[32m++<<<<<<< HEAD[m
+[32m +[m
+[32m +{% macro dim_accounts_dynamic_file_load(file_name) %}[m
+[32m +[m
+[32m +{#{% set pattern = '.*' ~ file_name ~ '_[0-9]{14}[.]txt' %}#}[m
+[32m +{% set pattern = '^' ~ file_name ~ '_[0-9]{14}[.]txt$' %}[m
+[32m +[m
+[32m +    {% set copy_sql %}[m
+[32m +[m
+[32m +        COPY INTO DBT_TUTORIAL.PUBLIC.PRE_STAGE_ACCOUNT[m
+[32m +        FROM @S3_STAGE[m
+[32m +        PATTERN = '{{ pattern }}'[m
+[32m +        FILE_FORMAT = ([m
+[32m +            FORMAT_NAME = 'MY_CSV_FORMAT'[m
+[32m +        )[m
+[32m +        ON_ERROR = 'CONTINUE';[m
+[32m +[m
+[32m +    {% endset %}[m
+[32m +[m
+[32m +    {% do log("Starting S3 file loading..." ~ file_name, info=True) %}[m
+[32m +[m
+[32m +    {% set result = run_query(copy_sql) %}[m
+[32m +[m
+[32m +    {% do log("S3 file loading completed." ~ file_name ~copy_sql, info=True) %}[m
+[32m +[m
+[32m +{% endmacro %}[m
+[32m++=======[m
+[32m++[m
+[32m++{% macro dim_accounts_dynamic_file_load(file_name) %}[m
+[32m++[m
+[32m++{#{% set pattern = '.*' ~ file_name ~ '_[0-9]{14}[.]txt' %}#}[m
+[32m++{% set pattern = '^' ~ file_name ~ '_[0-9]{14}[.]txt$' %}[m
+[32m++[m
+[32m++    {% set copy_sql %}[m
+[32m++[m
+[32m++        COPY INTO DBT_TUTORIAL.PUBLIC.PRE_STAGE_ACCOUNT[m
+[32m++        FROM @S3_STAGE[m
+[32m++        PATTERN = '{{ pattern }}'[m
+[32m++        FILE_FORMAT = ([m
+[32m++            FORMAT_NAME = 'MY_CSV_FORMAT'[m
+[32m++        )[m
+[32m++        ON_ERROR = 'CONTINUE';[m
+[32m++[m
+[32m++    {% endset %}[m
+[32m++[m
+[32m++    {% do log("Starting S3 file loading..." ~ file_name, info=True) %}[m
+[32m++[m
+[32m++    {% set result = run_query(copy_sql) %}[m
+[32m++[m
+[32m++    {% do log("S3 file loading completed." ~ file_name ~copy_sql, info=True) %}[m
+[32m++[m
+[32m++{% endmacro %}[m
+[32m++>>>>>>> origin/main[m
+[1mdiff --cc models/example/schema.yml[m
+[1mindex 9730b70,8dee309..0000000[m
+[1m--- a/models/example/schema.yml[m
+[1m+++ b/models/example/schema.yml[m
+[36m@@@ -2,20 -2,20 +2,40 @@@[m
+  version: 2[m
+  [m
+  models:[m
+[32m++<<<<<<< HEAD[m
+[32m +  - name: my_first_dbt_model[m
+[32m +    description: "A starter dbt model"[m
+[32m +    columns:[m
+[32m +      - name: id[m
+[32m +        description: "The primary key for this table"[m
+[32m +        data_tests:[m
+[32m +          - unique[m
+[32m +          - not_null[m
+[32m +[m
+[32m +  - name: my_second_dbt_model[m
+[32m +    description: "A starter dbt model"[m
+[32m +    columns:[m
+[32m +      - name: id[m
+[32m +        description: "The primary key for this table"[m
+[32m +        data_tests:[m
+[32m +          - unique[m
+[32m +          - not_null[m
+[32m++=======[m
+[32m+     - name: my_first_dbt_model[m
+[32m+       description: "A starter dbt model"[m
+[32m+       columns:[m
+[32m+           - name: id[m
+[32m+             description: "The primary key for this table"[m
+[32m+             tests:[m
+[32m+                 - unique[m
+[32m+                 - not_null[m
+[32m+ [m
+[32m+     - name: my_second_dbt_model[m
+[32m+       description: "A starter dbt model"[m
+[32m+       columns:[m
+[32m+           - name: id[m
+[32m+             description: "The primary key for this table"[m
+[32m+             tests:[m
+[32m+                 - unique[m
+[32m+                 - not_null[m
+[32m++>>>>>>> origin/main[m
